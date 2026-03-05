@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Germanium — Find the bugs your tests don't see</title>
+  <meta name="description" content="Germanium connects formal system modeling with adaptive test generation, surfacing edge cases that escape traditional testing.">
+  <link rel="icon" href="Pictures/Favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <style>.hero h1 { font-size: clamp(1.9rem, 4vw, 3rem); }</style>
+  <script>(function(){var t=localStorage.getItem('germanium-theme');if(t)document.documentElement.setAttribute('data-theme',t)})()</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-mark"></span> Germanium
+    </a>
+    <button class="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/product">Product</a></li>
+      <li><a href="/about">Team</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero text-center">
+    <div class="container">
+      <span class="tag tag-green">Coming Soon</span>
+      <h1>Find the bugs your<br>tests don't see.</h1>
+      <p class="hero-sub">Germanium connects formal system modeling with adaptive test generation, surfacing edge cases, null combinations, and rare interactions that escape traditional testing.</p>
+
+      <div class="dot-grid-wrap">
+        <div class="dot-grid"></div>
+        <div class="bug-callout">
+          <span class="tag tag-red">Bug Found</span>
+          <p class="mono" style="margin-top: 0.625rem;"><strong>Null email + OAuth login &rarr; crash at auth_service:247</strong></p>
+          <p class="form-note">Traditional tests: 0 / 147 caught this</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section style="padding: 2rem 0;">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-value">60k</div>
+          <div class="stat-label">Input combos in a 10-field form</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">40–60%</div>
+          <div class="stat-label">Fewer test runs needed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">2</div>
+          <div class="stat-label">Integrated components</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <!-- The Problem -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">The problem</div>
+        <h2>Your tests only cover the paths<br>you've thought of.</h2>
+      </div>
+      <div class="card-grid card-grid--3 reveal">
+        <div class="card">
+          <h3>Combinatorial explosion</h3>
+          <p>A form with 10 fields and 3 states each creates 60,000 combinations. No one can test this manually.</p>
+        </div>
+        <div class="card">
+          <h3>Documentation drift</h3>
+          <p>Architecture diagrams get stale. Developers hold system knowledge in their heads. Testing proceeds from outdated assumptions.</p>
+        </div>
+        <div class="card">
+          <h3>Unknown unknowns</h3>
+          <p>Traditional tests verify what you think to test. They can't discover the edge cases you haven't encountered yet — the ones that only appear in production.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <!-- How it works -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">The Solution</div>
+        <h2>Two components. One closed loop.</h2>
+        <p style="margin-top: 0.625rem;">System knowledge drives smarter tests. Smarter tests improve system knowledge.</p>
+      </div>
+      <div class="card-grid card-grid--2 reveal">
+        <div class="card">
+          <span class="tag tag-green" style="margin-bottom: 1rem;">Component 01</span>
+          <h3>System Modeling</h3>
+          <p>Capture your architecture accurately through guided wizards, code analysis, or existing diagrams. Define data contracts, interaction patterns, and expected behaviors.</p>
+          <ul class="feature-list" style="margin-top: 1.25rem;">
+            <li>Gherkin behavioral specs</li>
+            <li>API data contract definitions</li>
+            <li>PlantUML, Mermaid, Jira export</li>
+            <li>User journey maps</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag tag-green" style="margin-bottom: 1rem;">Component 02</span>
+          <h3>Adaptive Test Generation</h3>
+          <p>Bayesian optimization learns which test strategies find bugs most efficiently, concentrating effort where it matters and abandoning unproductive paths quickly.</p>
+          <ul class="feature-list" style="margin-top: 1.25rem;">
+            <li>Bayesian multi-armed bandit optimization</li>
+            <li>AI-powered failure pattern recognition</li>
+            <li>Language-agnostic</li>
+            <li>Natural language bug explanations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <!-- Key capabilities -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Capabilities</div>
+        <h2>Built for real engineering teams.</h2>
+      </div>
+      <div class="card-grid card-grid--2 reveal">
+        <div class="card">
+          <h3>Cost-efficient by design</h3>
+          <p>Adaptive exploration reduces test execution costs by 40–60% vs. exhaustive approaches, concentrating budget where it discovers the most bugs.</p>
+        </div>
+        <div class="card">
+          <h3>Learns your codebase</h3>
+          <p>The Bayesian model accumulates institutional knowledge across sessions. Testing gets not only more thorough but also smarter.</p>
+        </div>
+        <div class="card">
+          <h3>Zero noise in the output</h3>
+          <p>Failure clustering deduplicates findings. Users receive minimal reproduction cases and plain-English explanations instead of thousands of overlapping reports.</p>
+        </div>
+        <div class="card">
+          <h3>Works with your stack</h3>
+          <p>Language-agnostic by design. Tests at the API contract level so it works with Python, Java, Go, Node, or anything else.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Germanium</span>
+    <ul class="footer-links">
+      <li><a href="/product">Product</a></li>
+      <li><a href="/about">Team</a></li>
+      <li><a href="mailto:hello@thegermanium.com">Contact</a></li>
+    </ul>
+    <div class="theme-toggle">
+      <button data-theme-value="" class="active">System</button>
+      <button data-theme-value="light">Light</button>
+      <button data-theme-value="dark">Dark</button>
+    </div>
+    <span class="footer-copy">&copy; 2026 Germanium</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

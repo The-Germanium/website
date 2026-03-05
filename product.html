@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Germanium — Product</title>
+  <meta name="description" content="How Germanium finds the bugs your tests don't see — through formal system modeling and adaptive test generation.">
+  <link rel="icon" href="Pictures/Favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .component-num { font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .overview-table { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .overview-col { padding: 1.75rem; }
+    .overview-col-header { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 1rem; }
+    .overview-item { color: var(--text-dim); font-size: 0.875rem; line-height: 1.6; padding: 0.625rem 0; border-top: 1px solid var(--border); }
+    .overview-divider { height: 1px; background: var(--border); }
+    @media (min-width: 48rem) {
+      .overview-table { display: grid; grid-template-columns: 1fr 1px 1fr; }
+      .overview-divider { height: auto; }
+    }
+    .phase-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; padding: 0; counter-reset: phase; }
+    .phase-list li { display: flex; align-items: baseline; gap: 0.625rem; color: var(--text-dim); font-size: 0.9rem; line-height: 1.5; }
+    .phase-list li::before { content: counter(phase, decimal-leading-zero) "."; counter-increment: phase; font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--green); width: 1.25rem; flex-shrink: 0; font-weight: 500; }
+    .loop-step-row { display: flex; align-items: baseline; gap: 0.625rem; padding: 0.75rem 0; border-top: 1px solid var(--border); }
+    .loop-step-row:first-child { border-top: none; }
+    .loop-step-num { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--green); width: 2rem; flex-shrink: 0; }
+    .loop-step-text { color: var(--text-dim); font-size: 0.95rem; line-height: 1.6; }
+  </style>
+  <script>(function(){var t=localStorage.getItem('germanium-theme');if(t)document.documentElement.setAttribute('data-theme',t)})()</script>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">
+      <span class="nav-logo-mark"></span> Germanium
+    </a>
+    <button class="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/product" class="active">Product</a></li>
+      <li><a href="/about">Team</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow" style="justify-content: center;">How It Works</div>
+      <h1 class="text-center">Test quality<br>over quantity.</h1>
+      <p class="hero-sub" style="max-width: 58ch; text-align: left;">Germanium connects a formal model of your entire system with an adaptive test engine that learns which strategies find bugs. The result is comprehensive coverage at a fraction of the execution cost, played back with actionable results.</p>
+    </div>
+  </section>
+
+  <!-- Component 01 -->
+  <section>
+    <div class="container">
+      <span class="tag tag-green component-num">Component 01</span>
+      <h2>Documentation first.</h2>
+      <p style="margin-top: 1rem;">Most testing tools assume you know your system well. In practice, architecture drifts from documentation. Developers hold critical knowledge informally. New team members test from incomplete mental models.</p>
+      <p style="margin-top: 1rem;">Guided workflows, code analysis, or existing diagrams build a structured, machine-readable model of your system with component boundaries, interaction patterns, data contracts, and expected behaviors.</p>
+      <p style="margin-top: 1rem;">As teams adopt documentation-first best practices, these artifacts become the foundation of precise characterization tests.</p>
+
+      <ul class="feature-list reveal">
+        <li>Gherkin behavioral specs — Given/When/Then scenarios in plain language</li>
+        <li>API data contracts — types, required fields, valid ranges, enum values</li>
+        <li>Architecture diagrams — exports to PlantUML, Mermaid, Jira, Lucid</li>
+        <li>Baseline test suites — coverage of documented paths from day one</li>
+        <li>Code inference — for existing codebases with minimal documentation</li>
+      </ul>
+
+      <div class="card-grid card-grid--2 reveal" style="margin-top: 2rem;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <span class="mono muted">checkout_service.feature</span>
+            <span class="tag tag-green">generated</span>
+          </div>
+          <div class="code-block">
+<span class="ck">Feature:</span> Checkout payment processing
+
+  <span class="ck">Scenario:</span> OAuth user, null email
+    <span class="ck">Given</span> a user authenticated via OAuth
+    <span class="ck">And</span> the email field is <span class="cv">null</span>
+    <span class="ck">When</span> payment validation runs
+    <span class="ck">Then</span> return <span class="cv">422</span> with structured error
+    <span class="ck">And</span> no unhandled exception occurs
+
+<span class="cc"># discovered by adaptive test run</span>
+<span class="cc"># added to spec automatically</span></div>
+        </div>
+        <div class="card">
+          <div style="margin-bottom: 0.75rem;">
+            <span class="mono muted">payment.contract.json</span>
+          </div>
+          <table style="width: 100%; border-collapse: collapse; font-family: 'DM Mono', monospace; font-size: 0.8rem;">
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.5rem 0; color: var(--text);">user_id</td>
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">string</td>
+              <td style="padding: 0.5rem 0; text-align: right;"><span class="tag tag-green" style="font-size: 0.6rem;">required</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.5rem 0; color: var(--text);">email</td>
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">string</td>
+              <td style="padding: 0.5rem 0; text-align: right;"><span class="tag tag-yellow" style="font-size: 0.6rem;">nullable &#x26A0;</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.5rem 0; color: var(--text);">payment_method</td>
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">enum</td>
+              <td style="padding: 0.5rem 0; text-align: right;"><span class="tag tag-green" style="font-size: 0.6rem;">required</span></td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--border);">
+              <td style="padding: 0.5rem 0; color: var(--text);">amount_cents</td>
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">integer</td>
+              <td style="padding: 0.5rem 0; text-align: right;"><span class="tag tag-green" style="font-size: 0.6rem;">required &middot; min: 1</span></td>
+            </tr>
+            <tr>
+              <td style="padding: 0.5rem 0; color: var(--text);">promo_code</td>
+              <td style="padding: 0.5rem 0; color: var(--text-dim);">string</td>
+              <td style="padding: 0.5rem 0; text-align: right;"><span class="mono muted" style="font-size: 0.65rem;">optional</span></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <!-- Component 02 -->
+  <section>
+    <div class="container">
+      <span class="tag tag-green component-num">Component 02</span>
+      <h2>Explore intelligently.</h2>
+      <p style="margin-top: 1rem;">A 10-field API endpoint with 3 possible states per field produces 60,000 input combinations before accounting for optional fields, type coercions, and cross-field dependencies. Exhaustive testing is a fantasy.</p>
+      <p style="margin-top: 1rem;">Component 2 uses the system model to explore broadly before concentrating effort where bugs surface, deprioritizing bug-free zones. The engine runs three phases tuned to spend budget where it counts:</p>
+
+      <ol class="phase-list">
+        <li>Initial exploration</li>
+        <li>Adaptive optimization</li>
+        <li>Final verification pass</li>
+      </ol>
+
+      <p style="margin-top: 1rem;">The output is deduplicated, avoiding a thousand variants of the same crash. Users get one clear finding per root cause, a minimal reproduction case, and a plain-English explanation.</p>
+
+      <ul class="feature-list reveal">
+        <li>Bayesian optimization — learns which strategies find bugs in your specific codebase</li>
+        <li>Language-agnostic — tests at the API contract level, not the implementation</li>
+        <li>Recency weighting — new and recently modified code gets heavier coverage</li>
+        <li>Failure clustering — one report per root cause, not per variant</li>
+        <li>Full reproducibility — every failure captured with complete state for replay</li>
+      </ul>
+
+      <div class="card-grid card-grid--2 reveal" style="margin-top: 2rem;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <span class="mono muted">budget allocation — adaptive phase</span>
+            <span class="tag tag-green">learning</span>
+          </div>
+          <div class="budget-bars">
+            <div class="budget-bar-row">
+              <span class="budget-label">null combinations</span>
+              <div class="budget-bar"><div class="budget-bar-fill" style="width: 82%;"></div></div>
+              <span class="budget-pct">82%</span>
+            </div>
+            <div class="budget-bar-row">
+              <span class="budget-label">boundary values</span>
+              <div class="budget-bar"><div class="budget-bar-fill" style="width: 71%;"></div></div>
+              <span class="budget-pct">71%</span>
+            </div>
+            <div class="budget-bar-row">
+              <span class="budget-label">cross-field deps</span>
+              <div class="budget-bar"><div class="budget-bar-fill" style="width: 54%;"></div></div>
+              <span class="budget-pct">54%</span>
+            </div>
+            <div class="budget-bar-row">
+              <span class="budget-label">enum edge cases</span>
+              <div class="budget-bar"><div class="budget-bar-fill" style="width: 38%;"></div></div>
+              <span class="budget-pct">38%</span>
+            </div>
+            <div class="budget-bar-row">
+              <span class="budget-label">happy path</span>
+              <div class="budget-bar"><div class="budget-bar-fill" style="width: 12%;"></div></div>
+              <span class="budget-pct">12%</span>
+            </div>
+            <div class="budget-bar-row">
+              <span class="budget-label">random fuzzing</span>
+              <div class="budget-bar"><div class="budget-bar-fill" style="width: 8%;"></div></div>
+              <span class="budget-pct">8%</span>
+            </div>
+          </div>
+          <p class="form-note" style="margin-top: 0.75rem;">&uarr; Budget dynamically reallocated as results come in</p>
+        </div>
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <span class="mono muted">finding #3 of 4</span>
+          </div>
+          <div class="finding-card">
+            <p class="mono" style="margin-bottom: 0.625rem;"><strong class="ce">CRASH</strong> &middot; <strong>auth_service.py:247</strong></p>
+            <p>OAuth users without a fallback email address cause an unhandled AttributeError during payment validation. Occurs across all payment methods when email is null and auth_provider is 'google'.</p>
+            <p class="form-note" style="margin-top: 0.75rem;">Minimal reproduction: 2 fields &middot; Traditional tests: 0/147 caught this</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <!-- Feedback loop -->
+  <section>
+    <div class="container">
+      <div class="loop-inner">
+        <div class="loop-copy">
+          <div class="eyebrow">The feedback loop</div>
+          <h2>The system builds upon itself.</h2>
+          <p style="margin-top: 0.875rem;">The test engine updates the spec for each edge case it discovers. In turn, updated specs produce more precise tests next time. The cycle is continuous, not linear.</p>
+          <p style="margin-top: 1rem;">Over time, the model accumulates knowledge about which bug patterns appear across systems. New code receives more scrutiny while stable code gets regression protection. Testing improves without requiring more effort from your team.</p>
+          <div style="margin-top: 1.5rem;">
+            <div class="loop-step-row">
+              <span class="loop-step-num">01</span>
+              <span class="loop-step-text">System model captures current architecture and contracts</span>
+            </div>
+            <div class="loop-step-row">
+              <span class="loop-step-num">02</span>
+              <span class="loop-step-text">Test engine explores using the model as a precision guide</span>
+            </div>
+            <div class="loop-step-row">
+              <span class="loop-step-num">03</span>
+              <span class="loop-step-text">Edge cases that fall outside the spec are surfaced and flagged</span>
+            </div>
+            <div class="loop-step-row">
+              <span class="loop-step-num">04</span>
+              <span class="loop-step-text">Spec is updated with new findings — loop repeats</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="divider"></div></div>
+
+  <!-- Under the hood -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Under the hood</div>
+        <h2>Built for production engineering teams.</h2>
+        <p style="margin-top: 0.625rem;">The numbers are specific because the design is specific.</p>
+      </div>
+
+      <div class="specs-grid reveal">
+        <div class="spec-card">
+          <div class="spec-label">Phase 1 budget — initial exploration</div>
+          <div class="spec-value">15%</div>
+          <p class="spec-desc">Uniform sampling to bootstrap the model before adaptive optimization takes over. Prevents cold-start bias toward incorrect assumptions.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Language support</div>
+          <div class="spec-value">Any.</div>
+          <p class="spec-desc">Tests at the API contract level, not the implementation. Python, Java, Go, Node, Rust — or a polyglot microservice architecture. It doesn't matter.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Phase 2 budget — adaptive optimization</div>
+          <div class="spec-value">75%</div>
+          <p class="spec-desc">Thompson Sampling dynamically allocates across strategies based on observed bug discovery rates. The majority of execution time, used intelligently.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Test execution reduction</div>
+          <div class="spec-value">40–60%</div>
+          <p class="spec-desc">Fewer test runs than exhaustive approaches, with comparable defect coverage. Bayesian optimization concentrates budget on productive strategies.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Phase 3 budget — verification pass</div>
+          <div class="spec-value">10%</div>
+          <p class="spec-desc">A directed final pass over critical paths and any gaps left by adaptive exploration. The safety net that catches what bandit optimization could miss.</p>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">Reproducibility</div>
+          <div class="spec-value">Complete.</div>
+          <p class="spec-desc">Every failure is fully reproducible. Inputs, seeds, and bandit decisions are captured so any bug can be recreated on demand during investigation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Germanium</span>
+    <ul class="footer-links">
+      <li><a href="/product">Product</a></li>
+      <li><a href="/about">Team</a></li>
+      <li><a href="mailto:hello@thegermanium.com">Contact</a></li>
+    </ul>
+    <div class="theme-toggle">
+      <button data-theme-value="" class="active">System</button>
+      <button data-theme-value="light">Light</button>
+      <button data-theme-value="dark">Dark</button>
+    </div>
+    <span class="footer-copy">&copy; 2026 Germanium</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
